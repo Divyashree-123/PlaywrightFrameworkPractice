@@ -7,7 +7,10 @@ const envSchema = z.object({
   BASE_URL: z.url(),
   SAUCE_USERNAME: z.string().min(1),
   SAUCE_PASSWORD: z.string().min(1),
- HEADED: z.enum(['true', 'false']).default('false').transform((value) => value === 'true'),
+  HEADED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((value) => value === 'true'),
 });
 
 const result = envSchema.safeParse(process.env);
