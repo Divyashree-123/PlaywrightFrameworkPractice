@@ -1,4 +1,5 @@
 import { test, expect } from '../../src/fixtures';
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test(
   'standard user can log in and see the products page',
