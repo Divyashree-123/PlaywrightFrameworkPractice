@@ -7,6 +7,7 @@ const envSchema = z.object({
   BASE_URL: z.url(),
   SAUCE_USERNAME: z.string().min(1),
   SAUCE_PASSWORD: z.string().min(1),
+  SAUCE_PROBLEM_USER: z.string().min(1).default('problem_user'),
   HEADED: z
     .enum(['true', 'false'])
     .default('false')
