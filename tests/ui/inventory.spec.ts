@@ -36,3 +36,29 @@ test.describe('Problem user session', () => {
     },
   );
 });
+
+test.describe('Cart', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/inventory.html');
+  });
+
+  test(
+    'should display the cart badge when an item is added to the cart',
+    { tag: '@regression' },
+    async ({ inventoryPage }) => {
+      await inventoryPage.addToCart('Sauce Labs Backpack');
+      await expect(inventoryPage.cartBadge()).toHaveText('1');
+    },
+  );
+
+  test(
+    'should not display the cart badge when an item is removed to the cart',
+    { tag: '@regression' },
+    async ({ inventoryPage }) => {
+      await inventoryPage.addToCart('Sauce Labs Backpack');
+      await inventoryPage.clickCartIcon();
+      await inventoryPage.removeFromCart('Sauce Labs Backpack');
+      await expect(inventoryPage.cartBadge()).toHaveCount(0);
+    },
+  );
+});
